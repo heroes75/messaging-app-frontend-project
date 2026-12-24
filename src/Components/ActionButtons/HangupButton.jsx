@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router"
+import styles from '../../Styles/HangupButtton.module.css'
+import HangupIcon from '../../assets/PhoneHangup.svg?react'
 
 const HangupButton = ({videoStream, callStatus, setCallStatus, peerConnection, localVideo, disableVideo}) => {
     const navigate = useNavigate()
@@ -27,7 +29,7 @@ const HangupButton = ({videoStream, callStatus, setCallStatus, peerConnection, l
     }
     return (
         <>
-            <button onClick={hangup}>Hangup</button>
+            <button className={styles.button} onClick={hangup}><HangupIcon className={styles.icon} /></button>
         </>
     )
 }

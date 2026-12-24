@@ -1,0 +1,51 @@
+.nav {
+    display: flex;
+    padding: 0 25px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-third);
+    /* position: sticky; */
+    height: 80px;
+    /* top: 0; */
+    /* z-index: 1; */
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.username {
+    font-size: 1.3rem;
+    color: var(--bg-one);
+}
+
+.img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.favicon{
+    --favicon-size: 50px;
+    height: var(--favicon-size);
+    width :var(--favicon-size);
+    transform: scale(1) rotateZ(0);
+    transition: transform .3s ease, fill .3s ease;
+}
+
+.favicon:hover {
+    transform: rotateZ(180deg) scale(1.2);
+    fill: var(--bg-one);
+}
+
+@media (max-width: 500px) {
+    .favicon {
+        display: none;
+    }
+    .img {
+        display: none;
+    }
+}

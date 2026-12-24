@@ -6,11 +6,12 @@ import styles from '../Styles/Conversations.module.css';
 import GroupAdd from '../assets/group_add.svg?react'
 import ManageGroup from '../assets/manage_accounts.svg?react'
 import DeleteGroup from '../assets/group_remove_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?react'
+import DefaultImageProfile from '../assets/DefaultImageProfil.png'
 
-const token = `Bearer ${localStorage.getItem('token')}`;
 
 
 export default function Conversations() {
+    const token = `Bearer ${localStorage.getItem('token')}`;
     const {user} = useOutletContext()
     const [conversations, setConversation] = useState([]) 
     const [selectedConversation, setSelectedConversation] = useState({}) 
@@ -318,7 +319,7 @@ export default function Conversations() {
                                     
                                     {conversation.isGroup
                                         ? conversationInfo.name
-                                        : (<> <img className={styles.img} src={conversationInfo.profile.imageUrl} alt="photo profile of user" /> {conversationInfo.username}</>)}
+                                        : (<> <img className={styles.img} src={conversationInfo.profile.imageUrl || DefaultImageProfile} alt="photo profile of user" /> {conversationInfo.username}</>)}
                                 </Link>{" "}
                                 {conversation.participants.find(
                                     (participant) =>

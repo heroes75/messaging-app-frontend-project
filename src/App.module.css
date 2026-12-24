@@ -1,4 +1,4 @@
-.nav {
+/* .nav {
     display: flex;
     padding: 25px 25px;
     justify-content: space-between;
@@ -6,8 +6,8 @@
     /* position: sticky; */
     /* height: 80px; */
     /* top: 0; */
-    /* z-index: 1; */
-}
+    /* z-index: 1; 
+} */
 
 main {
     flex-grow: 2;
@@ -121,16 +121,16 @@ main {
     color: var(--text-two);
 }
 
-/* .content {
-    height: calc(100vh - 71.5px);
-    overflow-y: scroll;
-} */
+.content {
+    height: stretch;
+    /* overflow-y: scroll; */
+}
 
 @media (max-width: 850px)  {
     main {
         grid-template-columns: none;
         grid-template-rows: auto 80px;
-        grid-auto-flow: dense;
+        /* grid-auto-flow: dense; */
     }
 
     .aside {
@@ -162,7 +162,7 @@ main {
     
     .ul a  {
         padding: 10px 0 0 0;
-        width: 100px;
+        width: 60px;
 
     }
 

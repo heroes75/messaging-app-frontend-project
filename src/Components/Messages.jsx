@@ -1,14 +1,15 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate, useOutletContext, useParams, Link } from "react-router";
+import { differenceInCalendarDays, format, formatDistance } from "date-fns";
 import styles from '../Styles/Message.module.css'
 import { io } from "socket.io-client";
 import socket from "../socket";
-import VideoCallIcon from '../assets/videoCallIcon.svg?react'
+// import VideoCallIcon from '../assets/videoCallIcon.svg?react'
 import VideoCallIcon2 from '../assets/videoCallIcon2.svg?react'
 import ArrowBackIcon from '../assets/arrowBackIcon.svg?react'
 import AttachFileIcon from '../assets/attach_file.svg?react'
 import SendMessageIcon from '../assets/sendMessageIcon.svg?react'
-import { differenceInCalendarDays, format, formatDistance } from "date-fns";
+import DefaultImageProfile from '../assets/DefaultImageProfil.png'
 
 
 const url = `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUD_NAME}/upload`
@@ -17,7 +18,7 @@ export default function Messages() {
     const [message, setMessage] = useState('')
     const [msgError, setMsgError] = useState([])
     const [files, setFiles] = useState()
-    const [conversation, setConversation] = useState([])
+    const [conversation, setConversation] = useState({})
     const [isLoading, setIsLoading] = useState(true)
     const [isError, setIsError] = useState(false)
     const [isSending, setIsSending] = useState(false)
@@ -38,7 +39,7 @@ export default function Messages() {
     const navigate = useNavigate()
     // console.log('conversation.isGroup:', conversation.isGroup)
     // console.log('conversation.isGroup !== undefined:', conversation.isGroup !== undefined)
-    const conversationInfo = conversation.isGroup === undefined ? "" : conversation.isGroup ? {name: conversation.name} : conversation.participants.filter(participant => participant.userId !== user.id)[0]
+    const conversationInfo = conversation?.isGroup === undefined ? "" : conversation.isGroup ? {name: conversation.name} : conversation.participants.filter(participant => participant.userId !== user.id)[0]
     // console.log('conversation.isGroup:', conversation.isGroup)
     // console.log('conversationInfo:', conversationInfo)
     const fileTypes = [
@@ -69,7 +70,7 @@ export default function Messages() {
             .then((res) => {
                 setConversation(res.conversation);
                 setIsAllowCall(res.isAllowCall)
-                // console.log('res.conversation in message:', res.conversation)
+                console.log('res.conversation in message:', res.conversation)
                 // console.log('res.isAllowCall:', res.isAllowCall)
             })
             .catch((err) => {
@@ -123,7 +124,7 @@ export default function Messages() {
      
     function autoSize(e) {
         const el = e.target
-        el.style.cssText = 'height: 50px; padding: 10px 0 10px 0';
+        el.style.cssText = 'height: 50px; padding: 5px 0 5px 0';
         el.style.height = el.scrollHeight + 'px';
     }
 
@@ -211,7 +212,7 @@ export default function Messages() {
 
     return (
         <div className={styles.messageContainer}>
-            <div className={styles.subMessageContainer} hidden={isCalling}>
+            <div className={styles.subMessageContainer} style={{display: isCalling ? 'none' : 'flex'}}>
                 <div className={styles.messageHead}>
                     <div className={styles.messageInfo}>
                         {
@@ -223,7 +224,7 @@ export default function Messages() {
                         {
                             conversation.isGroup ?
                             (<h3 className={styles.participantName}>{conversation.name}</h3>) :
-                            (<><img className={styles.participantImg} src={conversationInfo.user.profile.imageUrl} alt="img of other participant" /> 
+                            (<><img className={styles.participantImg} src={conversationInfo.user.profile.imageUrl || DefaultImageProfile} alt={`img of other participant ${conversationInfo.user.username}`} /> 
                             <div className={styles.participantName}>
                                 <div className={styles.participantUsername}>
                                     <h4>{conversationInfo.user.username}</h4>
@@ -247,9 +248,6 @@ export default function Messages() {
                             <button onClick={acceptCall}>Accept</button>
                             <button onClick={refuseCall}>Refuse</button>
                         </div>
-                        {/* <div>
-                            <p>{responseOfCall ? 'Your call has been accepted' : 'Your call has been refused'}</p>
-                        </div> */}
                     </div>}
                 </div>
                 <div className={styles.messageBody}>
@@ -317,13 +315,12 @@ export default function Messages() {
                             </label>
                             <button className={styles.sendMessageButton} onClick={sendMessage} disabled={message === "" || isSending}>
                                 <SendMessageIcon style={{fill: (message === "" || isSending) ? "gray" : '#f22248'}} />
-                                {/* {isSending ? 'Sending...' : 'Send' } */}
                             </button>
                         </div>
                     </form>
                 </div>
             </div>
-            <div hidden={!isCalling}>
+            <div className={styles.CallContainer} style={{display: !isCalling ? 'none' : 'flex'}}>
                 <Outlet context={{id: user.id, username: user.username, socket, conversationId, isCalling, callerId, conversation}}/>
             </div>
         </div>

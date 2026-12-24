@@ -1,6 +1,6 @@
 .messageContainer {
     padding-bottom: 1em;
-    height: calc(100vh - 71.6px);
+    height: calc(100vh - 76px);
     /* overflow-y: auto; */
 }
 
@@ -9,7 +9,9 @@
     /* overflow-y: scroll; */
     display: flex;
     flex-direction: column;
+    /* padding-bottom:410px; */
 }
+
 .messageHead {
     display: flex;
     justify-content: space-between;
@@ -31,7 +33,7 @@
     overflow-y: auto;
     height: calc(100vh - 76.2px - 71px);
     gap: .8em;
-    padding: 25px 0;
+    padding: 10px 0 30px 0;
 }
 
 .messagesList {
@@ -46,6 +48,7 @@
     gap: 1rem;
     flex-wrap: nowrap;
     overflow-y: auto;
+    padding-bottom: 10px;
     /* max-height: calc(100vh - 55.2px - 72px - 80px); */
     /* align-self: end; */
     /* height: calc(100% - 100px); */
@@ -66,6 +69,8 @@
 
 .participantImg {
     width: 60px;
+    height: 60px;
+    object-fit: cover;
     border-radius: 70%;
 }
 .participantName {
@@ -166,7 +171,7 @@
     align-items: center;
     position: sticky; 
     bottom: 0;
-    padding-bottom: 20px;
+    /* padding-bottom: 20px; */
     /* vertical-align: bottom; */
 }
 
@@ -181,16 +186,16 @@
     /* justify-content: space-between; */
     /* align-items: center; */
     background-color: white;
-    gap: 10px;
+    /* gap: 6px; */
     border-radius: 30px;
     box-shadow: 0px 0px 7px var(--text-one), -0px -0px 7px var(--text-one);
     width: 70%;
 } 
 
 .labelMessage {
-    width: 100%;
-    /* display: flex;
-    justify-content: center;
+    /* width: stretch; */
+    /* display: flex; */
+    /* justify-content: center;
     align-items: center; */
     /* height: stretch; */
 }
@@ -200,21 +205,22 @@
     resize: none;
     height: 50px;
     max-height: 120px;
+    min-width: 70px;
     width: stretch;
-    /* min-width: 100px; */
+    /* max-width: 200px; */
     /* min-block-size: 10%; */
     /* min-inline-size: 40%; */
     /* max-inline-size: 50%; */
-    padding: 10px 0 10px 0;
-    font-size: 2em;
-    border: 30px;
+    padding: 5px 0 5px 0;
+    font-size: clamp(.7rem, 2.5vw, 2rem);
+    /* border: 2px solid red; */
     /* field-sizing: content; */
     /* border: 1px solid red; */
     outline: 0;
     justify-self: center;
     align-self: center;
 
-    vertical-align: middle;
+    /* vertical-align: middle; */
     
     /* flex-grow: 2; */
     /* text-align: center; */
@@ -236,8 +242,8 @@
     .inputHidden {
         display: none;
         opacity: 0;
-        width: o;
         height: 0;
+        width: 0;
     }
     
     .labelInputFile {
@@ -259,13 +265,21 @@
     background-color: transparent;
 }
 
+.CallContainer {
+    height: 100%;
+    /* align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap; */
+}
+
 @media (max-width: 850px) {
     .messageContainer {
-        height: calc(100vh - 71.6px - 80px);
+        height: calc(100vh - 76px - 80px);
     }
 
     .messageBody {
-        height: calc(100vh - 76.2px - 71px - 80px);
+        height: calc(100vh - 76.2px - 76px - 80px);
     }
 
 }

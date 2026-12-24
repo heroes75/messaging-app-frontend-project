@@ -1,0 +1,52 @@
+.button {
+    background-color: transparent;
+    border: none;
+    --icon-size: 33px;
+    /* display: inline; */
+    overflow: visible;
+    position: relative;
+    --before-width: 50px;
+    --before-height: 13px;
+}
+
+.MicOn {
+    fill: green;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    /* overflow: visible;
+    position: relative;
+    z-index: 3; */
+}
+
+/* .MicOn:hover {
+    fill: blue;
+} */
+
+.MicOnButton:hover::before, .MicOffButton:hover::after {
+    content: 'Mic on';
+    background-color: var(--bg-third-reduced);
+    /* display: inline-block; */
+    color: var(--text-one);
+    position: absolute;
+    height: var(--before-height);
+    width: var(--before-width);
+    top: -50%;
+    left: calc(50% - ((var(--before-width) - 5px) / 2));
+    padding: 2px 0;
+    border-radius: 3px;
+    /* transform: scale(1.5); */
+}
+
+.MicOffButton:hover::after {
+    content: 'Mic off';
+}
+
+.MicOff {
+    fill: var(--bg-one);
+    height: var(--icon-size);
+    width: var(--icon-size);
+}
+
+.MicOff::after {
+    content: 'eeeeeeee';
+}

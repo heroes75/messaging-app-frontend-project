@@ -1,0 +1,27 @@
+.button {
+    background-color: transparent;
+    --before-width: 50px;
+    --before-height: 13px;
+    position: relative;
+}
+
+.button:hover::before {
+    content: 'Hangup';
+    background-color: var(--bg-third-reduced);
+    /* display: inline-block; */
+    color: var(--text-one);
+    position: absolute;
+    height: var(--before-height);
+    width: var(--before-width);
+    top: -50%;
+    right: calc(50% - (var(--before-width) / 2));
+    padding: 2px 0;
+    border-radius: 3px;
+}
+
+.icon {
+    fill: var(--bg-one);
+    --size: 33px;
+    height: var(--size);
+    width: var(--size);
+}

@@ -1,17 +1,21 @@
 import Peer from "peerjs"
-import { useEffect, useMemo, useState } from "react"
+import { Fragment, useEffect, useMemo, useState } from "react"
 import { useRef } from "react"
 import { useNavigate, useOutletContext } from "react-router"
 import Video from "./Video"
 import createPeer from "../peerjsUtils/createPeer"
 import FallbackVideo from "./FallbackVideo"
+import styles from '../Styles/Call.module.css'
 
 export default function Call() {
     const localVideo = useRef()
     const [remotesVideos, setRemotesVideos] = useState([])
     const [streamState, setStreamState] = useState(null)
     const {id, socket, conversationId, isCalling, callerId, conversation, username} = useOutletContext()
-    const [othersParticipantsVideos, setOthersParticipantsVideos] = useState(conversation.participants.filter(participant => participant.userId !== id).map(participant => ({remoteVideo: null, id: participant.userId, username: participant.user.username})))
+    const [othersParticipantsVideos, setOthersParticipantsVideos] = useState(conversation.participants.filter(participant => participant.userId !== id).map(participant => ({remoteVideo: null, id: participant.userId, username: participant.user.username, profileImage: participant.user.profile.imageUrl})))
+    console.log('othersParticipantsVideos:', othersParticipantsVideos)
+    console.log('import.meta.env.VITE_METERED_USERNAME:', import.meta.env.VITE_METERED_USERNAME)
+    console.log('import.meta.env.VITE_METERED_CREDENTIAL:', import.meta.env.VITE_METERED_USERNAME)
     // console.log('id:', id)
     // console.log('conversationId:', conversationId)
     // const peer = useMemo(() =>
@@ -86,8 +90,33 @@ export default function Call() {
                 const peer = new Peer(id, {
                     host: "localhost",
                     path: "/peerjs",
-                    port: 3001,
+                    port: 3003,
                     secure: false,
+                    config: {
+                        iceServers: [
+                            {url: 'stun:stun.l.google.com:19302'},
+                            {
+                                urls: "turn:standard.relay.metered.ca:80",
+                                username: import.meta.env.VITE_METERED_USERNAME,
+                                credential: import.meta.env.VITE_METERED_CREDENTIAL
+                            },
+                            {
+                                urls: "turn:standard.relay.metered.ca:80?transport=tcp",
+                                username: import.meta.env.VITE_METERED_USERNAME,
+                                credential: import.meta.env.VITE_METERED_CREDENTIAL
+                            },
+                            {
+                                urls: "turn:standard.relay.metered.ca:443",
+                                username: import.meta.env.VITE_METERED_USERNAME,
+                                credential: import.meta.env.VITE_METERED_CREDENTIAL
+                            },
+                            {
+                                urls: "turns:standard.relay.metered.ca:443?transport=tcp",
+                                username: import.meta.env.VITE_METERED_USERNAME,
+                                credential: import.meta.env.VITE_METERED_CREDENTIAL
+                            },
+                        ]
+                    }
                 });
                 peerInstance = peer;
                 peerRef.current = peer;
@@ -236,9 +265,8 @@ export default function Call() {
     //     navigate(window.location.pathname.replace(/\/video.*/, ""));
     //     return;
     // }
-
     return (
-        <>
+        <div className={styles.callContainer}>
             {/* <div className="videoContainer">
                 <video style={{width: 300}} ref={localVideo}></video>
             </div> */}
@@ -269,9 +297,9 @@ export default function Call() {
                     console.log('participant.remoteVideo?.active === true:', participant.remoteVideo?.active === true)
                     return participant.remoteVideo?.active === true ? (
                         <Video key={participant.id} videoStream={participant}/>
-                    ) : (<FallbackVideo username={participant.username}/>)
+                    ) : (<FallbackVideo profileImage={participant.profileImage} username={participant.username}/>)
                 })}
             </div>
-        </>
+        </div>
     );
 }

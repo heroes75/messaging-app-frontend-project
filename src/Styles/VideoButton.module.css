@@ -1,0 +1,36 @@
+.button {
+    background-color: transparent;
+    --icon-size: 33px;
+    --before-width: 70px;
+    --before-height: 13px;
+}
+
+.videoOn {
+    fill: green;
+    height: var(--icon-size);
+    width: var(--icon-size);
+}
+
+.videoOff {
+    fill: var(--bg-one);
+    height: var(--icon-size);
+    width: var(--icon-size);
+}
+
+.videoOnButton:hover::before, .videoOffButton:hover::before {
+    content: 'Video on';
+    background-color: var(--bg-third-reduced);
+    /* display: inline-block; */
+    color: var(--text-one);
+    position: absolute;
+    height: var(--before-height);
+    width: var(--before-width);
+    top: -50%;
+    left: calc(50% - (var(--before-width) / 2));
+    padding: 2px 0;
+    border-radius: 3px;
+}
+
+.videoOffButton:hover::before {
+    content: 'Video off';
+}

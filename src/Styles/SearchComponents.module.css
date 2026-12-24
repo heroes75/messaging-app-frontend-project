@@ -1,0 +1,127 @@
+.searchContainer {
+    /* max-width: 250px; */
+    width: max(200px, calc(100% / 5));
+    position: relative;
+    /* min-width: 150px; */
+}
+
+.requestResult {
+    display: block;
+    transform: scaleY(0);
+    text-align: start;
+    list-style: none;
+    position: absolute;
+    background-color: var(--bg-two);
+    width: 100%;
+    z-index: 4;
+    /* padding: 3px 6px; */
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    transition: all .25s ease-in allow-discrete;
+    transform-origin: top;
+    /* transition-behavior: ; */
+}
+
+.input {
+    width: 100%;
+    padding: 5px;
+}
+
+.input:focus ~ .requestResult, .requestResult:hover {
+    transition: all .3s cubic-bezier(0, 0.75, 0.88, 1.4) allow-discrete;
+    transform: scaleY(1);
+    display: block;
+}
+
+.result {
+    padding: 10px 0;
+    margin: 0 5px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    /* justify-content: space-between; */
+    /* border-bottom: 2px ridge var(--text-one); */
+}
+
+.username {
+    max-width: 95%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rightSide {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    /* text-align: start; */
+}
+
+/* .rightSide span:first-of-type {
+    text-align: start;
+} */
+
+.status {
+    padding: 3px;
+    font-size: 1.06em;
+    position: relative;
+}
+
+.status:hover::before, .buttonRequestFriend:hover::before {
+    content: 'friendship status';
+    position: absolute;
+    top: -17px;
+    left: -100px;
+    background-color: var(--bg-third);
+    padding: 3px 5px;
+    color: var(--text-one);
+    text-align: center;
+    border-radius: 5px;
+}
+
+.hr {
+    border-top: 4px double var(--text-one);
+    height: 5px;
+    text-align: center;
+    overflow: visible;
+}
+
+
+hr::before {
+    content: "$$$";
+    /* display: block; */
+    position: relative;
+    background-color: var(--bg-two);
+    color: var(--text-one);
+    padding: 0 3px;
+    top: -12px;
+    opacity: 1;
+}
+
+.buttonRequestFriend {
+    padding: 4px;
+    border-radius: 4px;
+    background-color: var(--bg-third);
+    position: relative;
+    
+}
+
+.buttonRequestFriend:hover::before {
+    content: 'friendship request';
+    width: 110px;
+    top: -24px;
+    background-color: white;
+}
+
+.buttonChat {
+    padding: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: var(--bg-third);
+}
+
+@starting-style {
+    .input:focus ~ .requestResult {
+        display: block;
+        transform: scaleY(0);
+    }
+}

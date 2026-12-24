@@ -2,7 +2,8 @@
   --text-one: #0d0d05;
   --bg-one: #f22248;
   --bg-two: #F2778D;
-  --bg-third: #F2d5ce;
+  --bg-third: #f2d5ce;
+  --bg-third-reduced: rgb(242, 213, 206, .5);
   --text-third: #402110;
   --color-one: #D98977;
   --color-two: #A6341B;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import styles from '../Styles/SearchComponents.module.css'
 
 export default function SearchComponent() {
     const [input, setInput] = useState('')
@@ -76,41 +77,69 @@ export default function SearchComponent() {
         })
     }
 
+    function status(status) {
+        if (status === 'req_uid2' || status === 'req_uid1') return 'pending'
+        return status
+    }
+
+    function colorStatus(status) {
+        switch (status.toLowerCase()) {
+            case 'friend':
+                return 'green'
+                // break;
+            case 'blocked':
+                return 'red'
+            case 'req_uid1':
+            case 'req_uid2':
+                return 'yellow'
+            default:
+                break;
+        }
+    }
+
     return (
-        <div>
-            {msgError.map((error) => error.msg)}
-            <label htmlFor="user">Search your friend: </label>
+        <div className={styles.searchContainer}>
+            <label htmlFor="user"></label>
             <input
                 type="search"
                 name="user"
                 id="user"
                 value={input}
                 onChange={search}
-            />
-            <ul>
-                {users.map((user) => (
-                    <li value={user.username}>
-                        <Link to={`/profile/${user.profile.id}`}>
-                            {user.username}
-                        </Link>{" "}
-                        <span>
-                            {user.friendFirst.length === 0 &&
-                            user.friendSecond.length === 0 ? (
-                                <button onClick={() => requestFriend(user.id)}>
-                                    req.
-                                </button>
-                            ) : user.friendFirst.length !== 0 ? (
-                                user.friendFirst[0].status
-                            ) : (
-                                user.friendSecond[0].status
-                            )}
-                        </span>
-                        <span>
-                            {
-                                user.conversations.length === 0 ? <button onClick={() => openConversations(user.id)}>Open Chat</button> : <Link to={`/conversation/${user.conversations[0].conversationId}`}>chat</Link>
-                            }
-                        </span>
-                    </li>
+                className={styles.input}
+                />
+            <ul className={styles.requestResult}>
+                {/* {msgError.map((error) => <li>{error.msg}</li>)} */}
+                {users.map((user, i) => (
+                    <>
+                        {i !== 0 && <li>
+                            <hr className={styles.hr} />
+                        </li>}
+                        <li className={styles.result} value={user.username}>
+                            <Link className={styles.username} to={`/profile/${user.profile.id}`}>
+                                {user.username}
+                            </Link>{" "}
+                            <div className={styles.rightSide}>
+                                <span>
+                                    {user.friendFirst.length === 0 &&
+                                    user.friendSecond.length === 0 ? (
+                                        <button className={styles.buttonRequestFriend} onClick={() => requestFriend(user.id)}>
+                                            req.
+                                        </button>
+                                    ) : user.friendFirst.length !== 0 ? (
+                                        <span style={{color: colorStatus(user.friendFirst[0].status)}} className={styles.status}>{status(user.friendFirst[0].status.toLowerCase())}</span>
+                                    ) : (
+                                        <span style={{color: colorStatus(user.friendSecond[0].status)}} className={styles.status}>{status(user.friendSecond[0].status.toLowerCase())}</span>
+                                    )}
+                                </span>
+                                <span>
+                                    {
+                                        user.conversations.length === 0 ? <button className={styles.buttonChat} onClick={() => openConversations(user.id)}>Chat</button> : <Link to={`/conversation/${user.conversations[0].conversationId}`}>chat</Link>
+                                    }
+                                </span>
+                            </div>
+                        </li>
+                    </>
                 ))}
             </ul>
         </div>

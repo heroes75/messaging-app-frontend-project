@@ -9,7 +9,9 @@ import ChatIcon from './assets/chat_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?r
 import NotificationIconActive from './assets/notifications_active_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?react'
 import FriendsIcon from './assets/group_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?react'
 import ProfileIcon from './assets/account_box_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?react'
-import NotificationIcon from './assets/notifications_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?react'
+import NotificationIcon from './assets/notifications_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg?react';
+import Favicon from '../public/favicon.svg?react'
+import NavBarComponent from "./Components/NavBar";
 // import { ReactComponent as  Chat} from './assets/chat_24dp_0D0D05_FILL0_wght400_GRAD0_opsz24.svg'
 
 function App() {
@@ -136,15 +138,7 @@ function App() {
 
     return (
         <>
-            <nav className={styles.nav}>
-                <div>
-                    {user.username}
-                </div>
-                <h3>
-                    LOGO
-                </h3>
-                <SearchComponent user={user} />
-            </nav>
+            <NavBarComponent user={user} />
             <main className={styles.main}>
                 {
                     notifications.map(notification => {

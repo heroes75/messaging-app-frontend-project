@@ -1,0 +1,12 @@
+.callContainer {
+    /* height: fit-content; */
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 5px;
+    flex-wrap: wrap;
+    /* align-self: center; */
+
+}
