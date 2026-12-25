@@ -160,6 +160,7 @@ function App() {
                         <li onClick={() => select(`/friendship`)} style={isStyleApplied('/friendship')}><Link to={`/friendship`}> <FriendsIcon className={styles.FriendsIcon} /></Link></li>
                         <li onClick={() => select('/profile')}  style={isStyleApplied('/profile')}><Link to={`/profile/${user.profile.id}`}><ProfileIcon className={styles.ProfileIcon}/></Link></li>
                         <li onClick={() => select('/notification')}  style={isStyleApplied('/notification')}><Link to={`/notification`}>{isHaveNotifs ? <NotificationIconActive className={styles.NotificationIcon} /> : <NotificationIcon className={styles.NotificationIcon} />}</Link> {unreadNotificationLength !== 0 && <div className={styles.notificationCounter} ><span>{unreadNotificationLength}</span></div>}</li>
+                        <li><Link to={`/logout`} >L</Link></li>
                     </ul>
                 </aside>
                 <div className={styles.content}>
